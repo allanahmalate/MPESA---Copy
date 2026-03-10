@@ -4,12 +4,15 @@ import java.util.ArrayList;
 
 public class TodaOperacao 
 {
-    private ArrayList<Operacao> listaOP;
+    private ArrayList<OPTransferenciaCarteiraMovel> listaOP;
     private EscreverFicheiro ef;
+    private FicheiroObjectos fo;
+
     public TodaOperacao()
     {
-        listaOP = new ArrayList<Operacao>();
+        listaOP = new ArrayList<OPTransferenciaCarteiraMovel>();
         ef = new EscreverFicheiro();
+        fo = new FicheiroObjectos();
     }
 
     public void receberDadosOperacao(String tipoOP, int num_min, int num_max)
@@ -17,12 +20,12 @@ public class TodaOperacao
         try
         {
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-            Operacao o = new Operacao(tipoOP, num_min, num_max);
-            System.out.println(o.toString());
+            OPTransferenciaCarteiraMovel o = new OPTransferenciaCarteiraMovel(tipoOP, num_min, num_max);
+            //System.out.println(o.toString());
             listaOP.add(o);
             listaOP.trimToSize();
             ef.escreverFich(listaOP, (listaOP.size()-1)); //para saber o indice do objecto recem adicionado
-
+            fo.escreverFichOBJS(listaOP);
             br.close();
         } 
         catch (NumberFormatException b) { System.out.println(b.getMessage()); }

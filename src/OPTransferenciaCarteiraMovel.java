@@ -1,7 +1,9 @@
 import java.io.*;
+import java.util.Date;
+import java.text.SimpleDateFormat;
 import java.text.DecimalFormat;
 
-public class Operacao implements Serializable 
+public class OPTransferenciaCarteiraMovel implements Serializable 
 {
     private Gerador g;
     private Tarifario t;
@@ -12,14 +14,18 @@ public class Operacao implements Serializable
     private long numero;
     private float valorOP,taxa,valorTaxa, saldoActual, novoSaldo;
     private String codigo,tipoOP, pin_didgitado, situacaoOP;
-    private String numeroEmissor,nomeNumero,data,horas;
+    private String numeroEmissor,nomeNumero;
+    private SimpleDateFormat d,h;
+    private String data, hora;
 
-    public Operacao(String tipoOP, int num_min, int num_max)
+    public OPTransferenciaCarteiraMovel(String tipoOP, int num_min, int num_max)
     {
         g = new Gerador();
         t = new Tarifario();
         val = new Validacoes();
         m = new Menu();
+        d = new SimpleDateFormat("dd/MM/yyyy");
+        h = new SimpleDateFormat("HH:mm a");
         this.tipoOP = tipoOP;
         codigo = g.gerarCodigo().toUpperCase();
         numero = val.validarNumero(num_min, num_max, "Digita um numero valido"); 
@@ -31,8 +37,8 @@ public class Operacao implements Serializable
         numeroEmissor = "844758723"; //TBC
         saldoActual = 250000; //TBC
         nomeNumero = "MOMADE"; //TBC
-        data = "03/04/25"; //TBC DD/MM/AA
-        horas = "5:25 PM"; //TBC
+        data = d.format(new Date());
+        hora = h.format(new Date());
         novoSaldo = calcularNovoSaldo();
         mt = new DecimalFormat("###,###.00MT");
     }
@@ -59,7 +65,7 @@ public class Operacao implements Serializable
     public String toString()
     {
         return situacaoOP + " " + codigo +
-        ".\nTransferiste " + mt.format(valorOP) + " e a taxa foi de "+ mt.format(taxa) + " para " + numero + " - " + nomeNumero + " aos " + data + " as " + horas +
+        ".\nTransferiste " + mt.format(valorOP) + " e a taxa foi de "+ mt.format(taxa) + " para " + numero + " - " + nomeNumero + " aos " + data + " as " + hora +
         ".\nO teu novo saldo M-Pesa e de " + mt.format(novoSaldo) +
         ".\nContinua a transferir SEM TAXAS de M-Pesa para M-Pesa. Em caso de duvida, liga 100.";
 

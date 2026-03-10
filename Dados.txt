@@ -1,4 +1,0 @@
-1;Jose Vaz;847000001;1500.50;1234;true
-2;Maria Silva;847000002;2300.00;4321;true
-3;Carlos Mucavele;847000003;980.75;1111;false
-4;Ana Joaquim;847000004;5000.00;2222;true

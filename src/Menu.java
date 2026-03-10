@@ -521,7 +521,7 @@ public class Menu
         }
     }
 
-    public String menu_situacaoOP() //Pertence a classe Operacao
+    public String menu_situacaoOP() //Pertence a classe OPTransferenciaCarteiraMovel
     {
         byte op;
         //System.out.println("Enviar " + v + "MT para " + nome_destino); ex: "Enviar 10MT para JONAS M****E

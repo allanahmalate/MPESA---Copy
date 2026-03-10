@@ -5,7 +5,7 @@ public class EscreverFicheiro
 {
     public EscreverFicheiro() {}
 
-    public void escreverFich(ArrayList<Operacao> listaOP, int i)
+    public void escreverFich(ArrayList<OPTransferenciaCarteiraMovel> listaOP, int i)
     {
         String num = listaOP.get(i).getNumeroEmissor();
         String nf = "Confirmado"+num+".txt";
@@ -30,7 +30,7 @@ public class EscreverFicheiro
             System.out.println(e.getMessage());}
     }
     
-    public void msgPIN_Incorrecto(ArrayList<Operacao> listaOP, int i)
+    public void msgPIN_Incorrecto(ArrayList<OPTransferenciaCarteiraMovel> listaOP, int i)
     {
         long num = listaOP.get(i).getNumero();
         String nf = "Confirmado"+num+".txt";
@@ -52,7 +52,7 @@ public class EscreverFicheiro
             System.out.println(e.getMessage());}
     }
 
-    public void msgRecebido_SIMO(ArrayList<Operacao> listaOP, int i)
+    public void msgRecebido_SIMO(ArrayList<OPTransferenciaCarteiraMovel> listaOP, int i)
     {
         long num = listaOP.get(i).getNumero();
         String nf = "Confirmado"+num+".txt";
@@ -80,7 +80,7 @@ public class EscreverFicheiro
              */
     }
     
-    public void msgRecebido_Banco(ArrayList<Operacao> listaOP, int i)
+    public void msgRecebido_Banco(ArrayList<OPTransferenciaCarteiraMovel> listaOP, int i)
     {
         long num = listaOP.get(i).getNumero();
         String nf = "Confirmado"+num+".txt";
@@ -110,7 +110,7 @@ public class EscreverFicheiro
     }
 
     /*
-    public void msgSaldo_Insuficiente(ArrayList<Operacao> listaOP, int i)
+    public void msgSaldo_Insuficiente(ArrayList<OPTransferenciaCarteiraMovel> listaOP, int i)
     {
         long num = listaOP.get(i).getNumero();
         String nf = "Confirmado"+num+".txt";
@@ -133,7 +133,7 @@ public class EscreverFicheiro
     //Falhou. O saldo da  tua conta  M-Pesa e insuficiente  para pagar 6,950.00MT. O teu saldo actual e de 270.12MT. M-Pesa e Facil 
     }
 
-    public void msgPagamento_Falhado(ArrayList<Operacao> listaOP, int i)
+    public void msgPagamento_Falhado(ArrayList<OPTransferenciaCarteiraMovel> listaOP, int i)
     {
         long num = listaOP.get(i).getNumero();
         String nf = "Confirmado"+num+".txt";
