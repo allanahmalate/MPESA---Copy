@@ -8,14 +8,13 @@ public class OPTransferenciaCarteiraMovel implements Serializable
     private Gerador g;
     private Tarifario t;
     private Validacoes val;
-    private Menu m;
     private DecimalFormat mt;
+    private SimpleDateFormat d,h;
     //Declaracao de atributos
     private long numero;
     private float valorOP,taxa,valorTaxa, saldoActual, novoSaldo;
-    private String codigo,tipoOP, pin_didgitado, situacaoOP;
+    private String codigo,tipoOP, pin_digitado, situacaoOP;
     private String numeroEmissor,nomeNumero;
-    private SimpleDateFormat d,h;
     private String data, hora;
 
     public OPTransferenciaCarteiraMovel(String tipoOP, int num_min, int num_max)
@@ -23,24 +22,44 @@ public class OPTransferenciaCarteiraMovel implements Serializable
         g = new Gerador();
         t = new Tarifario();
         val = new Validacoes();
-        m = new Menu();
         d = new SimpleDateFormat("dd/MM/yyyy");
         h = new SimpleDateFormat("HH:mm a");
         this.tipoOP = tipoOP;
         codigo = g.gerarCodigo().toUpperCase();
         numero = val.validarNumero(num_min, num_max, "Digita um numero valido"); 
-        valorOP = val.validarFloat(1, 75000, "Digita o valor: "); //TBC
-        pin_didgitado = val.validarPIN((byte)4, "Por favor introduza o PIN: "); //TBC
+        valorOP = val.validarFloat(1, 75000, "Digita o valor: "); 
+        pin_digitado = val.validarPIN("Por favor introduza o PIN: "); 
         taxa = definirTaxa();
         valorTaxa = calcularValorComTaxa();
-        situacaoOP = m.menu_situacaoOP();
+        situacaoOP = menu_situacaoOP();
         numeroEmissor = "844758723"; //TBC
         saldoActual = 250000; //TBC
-        nomeNumero = "MOMADE"; //TBC
+        nomeNumero = "JOSE VAZ"; //TBC
         data = d.format(new Date());
         hora = h.format(new Date());
         novoSaldo = calcularNovoSaldo();
         mt = new DecimalFormat("###,###.00MT");
+    }
+
+    public String menu_situacaoOP() 
+    {
+        byte op;
+        //System.out.println("Enviar " + v + "MT para " + nome_destino); ex: "Enviar 10MT para JONAS M****E
+        System.out.println("1. Confirmar");
+        System.out.println("2. Cancelar");
+        System.out.println("* Prima ENTER para Cancelar, mantendo o console limpo");
+        op = val.validarByte((byte)1, (byte)2);
+                
+        if(op == 1)
+        {
+            System.out.println("O teu pedido foi confirmado"); 
+            return "Confirmado";
+        }
+        else
+        {
+            System.out.println("O teu pedido foi cancelado"); 
+            return "Cancelado";
+        }
     }
 
     public float definirTaxa()
@@ -59,7 +78,7 @@ public class OPTransferenciaCarteiraMovel implements Serializable
     public String getNumeroEmissor() { return numeroEmissor; }
     public long getNumero() { return numero; }
     public float getValorOP() { return valorOP; }
-    public String getPin_didgitado() { return pin_didgitado; }
+    public String getPin_didgitado() { return pin_digitado; }
     public String getTipoOP() { return tipoOP; }
 
     public String toString()

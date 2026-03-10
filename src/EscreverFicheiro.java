@@ -5,6 +5,9 @@ public class EscreverFicheiro
 {
     public EscreverFicheiro() {}
 
+    /*
+        Falhou. M-Pesa nao pode autorizar o levantamento na ATM! Para obter o codigo de levantamento deves ter um saldo minimo de 105 MT.
+     */
     public void escreverFich(ArrayList<OPTransferenciaCarteiraMovel> listaOP, int i)
     {
         String num = listaOP.get(i).getNumeroEmissor();

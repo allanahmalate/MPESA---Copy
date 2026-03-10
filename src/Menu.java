@@ -81,7 +81,7 @@ public class Menu
         switch (op) 
         {
             case 1:
-                o.receberDadosOperacao(tipoOP, 839999999,860000000);
+                o.receberDadosTransferenciaCarteiraMovel(tipoOP, 839999999,860000000);
                 break;
             case 2:
                 menu1_2();
@@ -108,47 +108,41 @@ public class Menu
         System.out.println("11. CPC");
         System.out.println(cancel);
         op = val.validarByte((byte)1, (byte)11);
-        /*
-            - se os primeiros caracteres do NIB forem == aos mandados por parametro; cada banco tem seus 4 bancos 
-            System.out.println("Digita o NIB: \n"); //String  .lengh == 21 nao tem como saber se o NIB existe ou nao;
-            System.out.println("Digita o valor: \n"); //float  -- valor minimo : 100mts; valor max: 75.000 mts
-            System.out.println("Digita o PIN: \n"); //String talvez; se .lenght == 4 e/ou se pin_digitado == pin
-         */
 
         switch (op) 
         {
             case 1:
-                //o.receberDadosTransferenciaBanco(tipoOP,"0005"); 
+                o.receberDadosTransferenciaBanco(tipoOP,"0005", "Standard Bank"); 
                 break;
             case 2:
-                //o.receberDadosTransferenciaBanco(tipoOP,"0008");
+                o.receberDadosTransferenciaBanco(tipoOP,"0008","BCI");
                 break;
             case 3:
-                //o.receberDadosTransferenciaBanco(tipoOP,"0001"); 
+                o.receberDadosTransferenciaBanco(tipoOP,"0001","Millennium bim"); 
                 break;
             case 4:
-                //o.receberDadosTransferenciaBanco(tipoOP,"0033");
+                o.receberDadosTransferenciaBanco(tipoOP,"0033","Moza Banco");
                 break;
             case 5:
-                //o.receberDadosTransferenciaBanco(tipoOP,"0003"); 
+                o.receberDadosTransferenciaBanco(tipoOP,"0003","ABSA"); 
                 break;
             case 6:
-                //o.receberDadosTransferenciaBanco(tipoOP,"0066");
+                o.receberDadosTransferenciaBanco(tipoOP,"0066","Access Bank");
                 break;
             case 7:
-                //o.receberDadosTransferenciaBanco(tipoOP,"0040"); 
+                o.receberDadosTransferenciaBanco(tipoOP,"0040","NedBank"); 
                 break;
             case 8:
-                //o.receberDadosTransferenciaBanco(tipoOP,"0018");
+                o.receberDadosTransferenciaBanco(tipoOP,"0018","FNB");
                 break;
             case 9:
-                //o.receberDadosTransferenciaBanco(tipoOP,"0043"); 
+                o.receberDadosTransferenciaBanco(tipoOP,"0043","Letshego"); 
                 break;
             case 10:
-                //o.receberDadosTransferenciaBanco(tipoOP,"0032");
+                o.receberDadosTransferenciaBanco(tipoOP,"0032","First Capital Bank");
                 break;
             case 11:
-                //o.receberDadosTransferenciaBanco(tipoOP,"0021");
+                o.receberDadosTransferenciaBanco(tipoOP,"0021","CPC");
                 break;
         }
     }
@@ -165,13 +159,13 @@ public class Menu
         switch (op) 
         {
             case 1:
-                o.receberDadosOperacao(tipoOP,819999999,840000000);
+                o.receberDadosTransferenciaCarteiraMovel(tipoOP,819999999,840000000);
                 break;
                 case 2:
-                o.receberDadosOperacao(tipoOP,859999999,880000000);
+                o.receberDadosTransferenciaCarteiraMovel(tipoOP,859999999,880000000);
                 break;
                 case 3:
-                o.receberDadosOperacao(tipoOP,819999999,880000000); //aceira todos os numeros de carteira movel
+                o.receberDadosTransferenciaCarteiraMovel(tipoOP,819999999,880000000); //aceira todos os numeros de carteira movel
                 break;
         }
     }
@@ -187,21 +181,37 @@ public class Menu
 
         switch (op)
         {
-            case 1:
-                /*
-                    System.out.println("Digita o numero do agente: \n"); //String  .lengh == 5 nao tem como saber se o codigo existe ou nao;
-                    System.out.println("Digita o valor: \n"); //float  -- valor minimo : 20mts; valor max: 25.000 mts(diario para contas basicas)
-                    System.out.println("Digita o PIN: \n"); //String talvez; se .lenght == 4 e/ou se pin_digitado == pin
-                 */
-                break;
-                case 2:
-                /*
-                    - se os primeiros caracteres do NIB forem == aos mandados por parametro; cada banco tem seus 4 bancos 
-                    Nao pergunta o codigo do ATM porque o codigo e gerado pelo M-Pesa e depois introduzido no ATM
-                    System.out.println("Digita o valor: \n"); //float  -- valor minimo : 20mts; valor max: 25.000 mts(diario para contas basicas)
-                    System.out.println("Digita o PIN: \n"); //String talvez; se .lenght == 4 e/ou se pin_digitado == pin
-                 */
-                break;
+            case 1: o.receberDadosLevantamentoAgente(tipoOP);break;
+            case 2: menu2_2();break;
+        }
+    }
+
+    public void menu2_2()
+    {
+        byte op;
+        System.out.println("1. Ponto24");
+        System.out.println("2. Carteira Movel/SIMO");
+        System.out.println(cancel);
+        op = val.validarByte((byte) 1, (byte) 2);
+
+        switch (op)
+        {
+            case 1: menu2_2_1();break;
+            case 2: o.receberDadosLevantamentoATMSIMO(tipoOP);break;
+        }
+    }
+
+    public void menu2_2_1()
+    {
+        byte op;
+        System.out.println("Escolhe a rede ATM");
+        System.out.println("1.Ponto24");
+        System.out.println(cancel);
+        op = val.validarByte((byte) 1, (byte) 1);
+
+        switch (op)
+        {
+            case 1: o.receberDadosLevantamentoATMPonto24(tipoOP);break;
         }
     }
 
@@ -222,13 +232,13 @@ public class Menu
                 menuzinho(); //valor,pin ou  numero(voda),valor,pin - valor e convertido em saldo de credito de celular
                 break;
             case 2:
-                o.receberDadosOperacao(tipoOP, 0, 9999999);
+                o.receberDadosTransferenciaCarteiraMovel(tipoOP, 0, 9999999);
                 break;
             case 3:
-                o.receberDadosOperacao(tipoOP, 0, 99999999);
+                o.receberDadosTransferenciaCarteiraMovel(tipoOP, 0, 99999999);
                 break;
             case 4:
-                o.receberDadosOperacao(tipoOP, 0, 999999);
+                o.receberDadosTransferenciaCarteiraMovel(tipoOP, 0, 999999);
                 break;
         }
     }
@@ -247,7 +257,7 @@ public class Menu
                 //nao se pede nr   
                 break;
             case 2:
-                o.receberDadosOperacao(tipoOP, 839999999,860000000);
+                o.receberDadosTransferenciaCarteiraMovel(tipoOP, 839999999,860000000);
                 break;
             case 3:
                 //menu4.3(); ou o.InserirOperacao("MS4", "MS5");
@@ -518,27 +528,6 @@ public class Menu
             case 3:
                 //menu9.3(); ou o.InserirOperacao("MS9", "MS10");
                 break;
-        }
-    }
-
-    public String menu_situacaoOP() //Pertence a classe OPTransferenciaCarteiraMovel
-    {
-        byte op;
-        //System.out.println("Enviar " + v + "MT para " + nome_destino); ex: "Enviar 10MT para JONAS M****E
-        System.out.println("1. Confirmar");
-        System.out.println("2. Cancelar");
-        System.out.println(cancel);
-        op = val.validarByte((byte)1, (byte)2);
-                
-        if(op == 1)
-        {
-            System.out.println("O teu pedido foi confirmado"); 
-            return "Confirmado";
-        }
-        else
-        {
-            System.out.println("O teu pedido foi cancelado"); 
-            return "Cancelado";
         }
     }
 }

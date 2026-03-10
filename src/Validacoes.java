@@ -74,7 +74,24 @@ public class Validacoes
 		return z;
 	}
     ///  Validacao de PIN
-    public String validarPIN(byte size, String msg)
+    public String validarPIN(String msg)
+	{
+	String z="";
+	
+	do
+	{
+		System.out.println(msg);
+		try
+		{ z = br.readLine(); }
+		catch(NumberFormatException a) { System.out.println(a.getMessage()); }
+		catch(IOException c) { System.out.println(c.getMessage()); }
+		if(z.length() != 4)
+		System.out.println("Erro!");
+	} while(z.length()!= 4);
+	return z;
+	}
+    ///  Validacao de String Size
+    public String validarStringSize(byte size, String msg)
 	{
 		String z="";
 		
@@ -85,9 +102,26 @@ public class Validacoes
 		  { z = br.readLine(); }
 		  catch(NumberFormatException a) { System.out.println(a.getMessage()); }
 		  catch(IOException c) { System.out.println(c.getMessage()); }
-		  if(z.length()<size)
+		  if(z.length() != size)
 			System.out.println("Erro!");
-		} while(z.length()<size);
+		} while(z.length()!= size);
+		return z;
+	}
+    /// Validacao de NIB
+    public String validarNIB(String inicio, String msg)
+	{
+		String z="";
+		
+		do
+		{
+		  System.out.println(msg);
+		  try
+		  { z = br.readLine(); }
+		  catch(NumberFormatException a) { System.out.println(a.getMessage()); }
+		  catch(IOException c) { System.out.println(c.getMessage()); }
+		  if(z.length()!=21 && z.substring(0,4).equals(inicio))
+			System.out.println("Erro!");
+		} while(z.length()!=21 && z.substring(0,4).equals(inicio));
 		return z;
 	}
     
